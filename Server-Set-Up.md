@@ -1,4 +1,4 @@
-## Instructions
+## Instructions to prepare website
 
 ### 1. Clone the repository and setup website
 ```
@@ -49,4 +49,34 @@ python manage.py createsuperuser
 Check if setting up the database worked
 ```
 python manage.py runserver 0.0.0.0:8000
+```
+
+## Instructions to make website accessible
+### 3. Copy all the server specific files to their respective directories
+Copy the systemd service and socket
+```
+sudo cp server/cosmos-website.* /etc/systemd/system/
+sudo systemctl daemon-reload
+```
+Copy sudoers file to give user permission to run service
+```
+sudo cp server/deployerperm /etc/sudoers.d/
+```
+Copy Nginx config file and enable it
+```
+sudo cp server/nginx-cosmosweb /etc/nginx/sites-available/
+sudo ln -s /etc/nginx/sites-available/nginx-cosmosweb /etc/nginx/sites-enabled
+sudo systemctl enable nginx
+sudo systemctl start nginx
+```
+
+Copy the shell script that is used for automated git deployment
+```
+cp server/update.sh ..
+```
+
+Finally start the server 
+```
+sudo systemctl enable cosmos-website.socket
+sudo systemctl start cosmos-website.socket
 ```
