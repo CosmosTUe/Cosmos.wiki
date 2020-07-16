@@ -2,16 +2,21 @@
 
 
 ### 1. Setup MariaDB database
-Install the necessary packages
+Install the necessary packages, and then setup and start the database server.
 ```
-sudo apt-get install mariadb-server libmariadbclient-dev
+# Arch Linux
+sudo apt-get install mariadb-server mariadb-libs
+sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
+
+# OpenSUSE
+sudo zypper install libmariadb-devel
+
+# All
+sudo systemctl start mariadb
 sudo mysql_secure_installation
 ```
-This will install and start the database
 
-Create database and user
-Make sure to change name/username/password for production
-Remember to end all commands at an SQL prompt with a semicolon.
+Create database and user, and make sure to change name/username/password for production.
 ```
 sudo mysql -u root -p
 CREATE DATABASE cosmos_website_test CHARACTER SET UTF8;
@@ -23,22 +28,22 @@ exit
 
 ### 2. Clone the repository and setup website
 ```
-git clone git@github.com:bcvandendool/Cosmos.git
+git clone https://github.com/bcvandendool/Cosmos.git
 cd Cosmos
 ```
-Create virtual environment
+Create and activate the virtual environment
 ```
 python3 -m venv .venv
 source .venv/bin/activate
 ```
-Update pip and install python requirements
+Update pip and install the python requirements
 ```
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 ### 3. Finalize website
-Change your credentials in the `secret_settings.py` file accordingly
+Copy the secrets file from server/secrets.json to /etc/secrets.json, and fill in the credentials. Make sure they are kept secret and are different from the default credentials in the file. 
 
 Create and apply migrations to the database, this sets up the initial database structure.
 ```
@@ -56,21 +61,20 @@ python manage.py runserver 0.0.0.0:8000
 
 ## Instructions to make website accessible
 ### 4. Copy all the server specific files to their respective directories
-Copy the systemd service and socket
+Copy the systemd service and socket and reload the services
 ```
 sudo cp server/cosmos-website.* /etc/systemd/system/
 sudo systemctl daemon-reload
 ```
-Copy sudoers file to give user permission to run service
+Copy sudoers file to give the automatic deployment user permission to run the service
 ```
 sudo cp server/deployerperm /etc/sudoers.d/
 ```
-Copy Nginx config file and enable it
+Copy and symlink the Nginx config file and then enable and start it
 ```
 sudo cp server/nginx-cosmosweb /etc/nginx/sites-available/
 sudo ln -s /etc/nginx/sites-available/nginx-cosmosweb /etc/nginx/sites-enabled
-sudo systemctl enable nginx
-sudo systemctl start nginx
+sudo systemctl --now enable nginx
 ```
 
 Copy the shell script that is used for automated git deployment
@@ -78,8 +82,7 @@ Copy the shell script that is used for automated git deployment
 cp server/update.sh ..
 ```
 
-Finally start the server 
+Finally enable and start the server 
 ```
-sudo systemctl enable cosmos-website.socket
-sudo systemctl start cosmos-website.socket
+sudo systemctl --now enable cosmos-website.socket
 ```
