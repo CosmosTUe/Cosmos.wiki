@@ -12,8 +12,8 @@ source .venv/bin/activate
 ```
 Update pip and install python requirements
 ```
-pip3 install --upgrade pip
-pip3 install -r requirements.txt
+pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
 ### 2. Setup MariaDB database
@@ -31,7 +31,7 @@ Remember to end all commands at an SQL prompt with a semicolon.
 sudo mysql -u root -p
 CREATE DATABASE cosmos_website_test CHARACTER SET UTF8;
 CREATE USER cosmos_website_tester@localhost IDENTIFIED BY '2020123';
-GRANT ALL PRIVILEGES ON cosmos_website_test.* TO myprojectuser@localhost;
+GRANT ALL PRIVILEGES ON cosmos_website_test.* TO cosmos_website_tester@localhost;
 FLUSH PRIVILEGES;
 exit
 ```
