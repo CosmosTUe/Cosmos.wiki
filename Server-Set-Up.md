@@ -1,22 +1,7 @@
 ## Instructions to prepare website
 
-### 1. Clone the repository and setup website
-```
-git clone git@github.com:bcvandendool/Cosmos.git
-cd Cosmos
-```
-Create virtual environment
-```
-python3 -m venv .venv
-source .venv/bin/activate
-```
-Update pip and install python requirements
-```
-pip install --upgrade pip
-pip install -r requirements.txt
-```
 
-### 2. Setup MariaDB database
+### 1. Setup MariaDB database
 Install the necessary packages
 ```
 sudo apt-get install mariadb-server libmariadbclient-dev
@@ -35,6 +20,24 @@ GRANT ALL PRIVILEGES ON cosmos_website_test.* TO cosmos_website_tester@localhost
 FLUSH PRIVILEGES;
 exit
 ```
+
+### 2. Clone the repository and setup website
+```
+git clone git@github.com:bcvandendool/Cosmos.git
+cd Cosmos
+```
+Create virtual environment
+```
+python3 -m venv .venv
+source .venv/bin/activate
+```
+Update pip and install python requirements
+```
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 3. Finalize website
 Change your credentials in the `secret_settings.py` file accordingly
 
 Create and apply migrations to the database, this sets up the initial database structure.
@@ -52,7 +55,7 @@ python manage.py runserver 0.0.0.0:8000
 ```
 
 ## Instructions to make website accessible
-### 3. Copy all the server specific files to their respective directories
+### 4. Copy all the server specific files to their respective directories
 Copy the systemd service and socket
 ```
 sudo cp server/cosmos-website.* /etc/systemd/system/
