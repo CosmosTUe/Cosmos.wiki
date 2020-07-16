@@ -47,7 +47,6 @@ Copy the secrets file from server/secrets.json to /etc/secrets.json, and fill in
 
 Create and apply migrations to the database, this sets up the initial database structure.
 ```
-python manage.py makemigrations
 python manage.py migrate
 ```
 Create an admin user

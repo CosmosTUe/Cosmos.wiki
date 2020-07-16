@@ -1,1 +1,2 @@
-Welcome to the Cosmos wiki!
+Welcome to the Cosmos wiki!  
+Information on different topics regarding the development of this website can be found in the sidebar on the right. For additional questions please contact the web committee of cosmos.
