@@ -72,7 +72,7 @@ First make sure that the python plugin for vscode is installed. Then open the pl
 ### 2.1 Linting
 In order to check the code for errors, we use flake8 as linter. To add additional capabilities to flake8, we install several plugins. Flake8-django gives django specific linting, pep8-naming gives warnings on non pep8 compliant function and variable names, and isort with flake8-isort makes sure that import statements are sorted in a consistent way. The configuration for flake8 and isort can be found in the tox.ini config file. To install flake8, isort and all plugins, run the following command:
 ```
-$ pip install flake8 flake8-django pep8-naming isort flake8-isort
+$ pip install flake8 flake8-django pep8-naming flake8-isort
 ```
 To integrate Flake8 into vscode select the linter by pressing `Ctrl + Shift + P` and enter 'Python: Select Linter' and select flake8, or set the following options in the `.vscode/settings.json` config file:
 ```
