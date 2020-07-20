@@ -75,8 +75,9 @@ adduser pretix --disabled-password --home /var/pretix
 mysql -u root -p
 ```
 ```mariadb
+CREATE USER pretix_tester@localhost IDENTIFIED BY '2020123';
 CREATE DATABASE pretix DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_unicode_ci;
-GRANT ALL PRIVILEGES ON pretix.* TO cosmos_website_tester@localhost;
+GRANT ALL PRIVILEGES ON pretix.* TO pretix_tester@localhost;
 ```
 
 5. Pretix configuration as `root`
