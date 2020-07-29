@@ -66,8 +66,14 @@ $ python manage.py createsuperuser
 ## 2. Setting up the development tools
 The recommended editor to use is visual studio code. Other editors will also work fine, however this guide will expect vscode.
 
-### 2.1 Configuring vscode
-First make sure that the python plugin for vscode is installed. Then open the plugin and make sure that the correct python environment is selected. To change the currently selected python environment press `Ctrl + Shift + P` and enter 'Python: Select Interpreter' and then select the one that you just created in the virtual environment.
+### 2.1 Configuring IDE
+
+#### vscode
+First make sure that the python plugin for vscode is installed. Then open the plugin and make sure that the correct Python environment is selected. To change the currently selected python environment press `Ctrl + Shift + P` and enter 'Python: Select Interpreter' and then select the one that you just created in the virtual environment.
+
+#### PyCharm
+
+If you decide to work on PyCharm, be sure to exclude the folder `.venv` by right-clicking on it and selecting `Mark Directory as -> Excluded`. This will ensure the folder is excluded in project-wide searches and modifications.
 
 ### 2.1 Linting
 In order to check the code for errors, we use flake8 as linter. To add additional capabilities to flake8, we install several plugins. Flake8-django gives django specific linting, pep8-naming gives warnings on non pep8 compliant function and variable names, and isort with flake8-isort makes sure that import statements are sorted in a consistent way. The configuration for flake8 and isort can be found in the tox.ini config file. To install flake8, isort and all plugins, run the following command:
