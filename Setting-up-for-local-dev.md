@@ -4,7 +4,7 @@
 The website uses MariaDB as the database server. To install run the following commands, depending on your distro:
 ```
 # Arch Linux
-$ sudo apt-get install mariadb-server mariadb-libs
+$ yay -S mariadb-server mariadb-libs
 $ sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 
 # OpenSUSE
