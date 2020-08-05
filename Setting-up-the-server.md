@@ -4,7 +4,7 @@
 ### 1. Setup MariaDB database
 Install the necessary packages, and then setup and start the database server.
 ```
-# Arch Linux
+# Ubuntu
 sudo apt-get install mariadb-server mariadb-libs
 sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 
