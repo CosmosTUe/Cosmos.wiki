@@ -12,8 +12,9 @@ sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 sudo zypper install libmariadb-devel
 
 # All
-sudo systemctl start mariadb
+
 sudo mysql_secure_installation
+sudo systemctl enable mariadb
 ```
 
 Create database and user, and make sure to change name/username/password for production.
