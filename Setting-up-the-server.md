@@ -5,7 +5,7 @@
 Install the necessary packages, and then setup and start the database server.
 ```
 # Ubuntu
-sudo apt-get install mariadb-server libmysqlclient-dev
+sudo apt-get install mariadb-server libmariadbclient-dev
 sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 
 # OpenSUSE
