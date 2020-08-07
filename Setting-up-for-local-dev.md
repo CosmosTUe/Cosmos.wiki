@@ -4,15 +4,16 @@
 The website uses MariaDB as the database server. To install run the following commands, depending on your distro:
 ```
 # Arch Linux
-$ yay -S mariadb-server mariadb-libs
+$ yay -S mariadb mariadb-libs
 $ sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 
 # OpenSUSE
 $ sudo zypper install libmariadb-devel
 
 # All
-$ sudo systemctl start mariadb
 $ sudo mysql_secure_installation
+$ sudo systemctl start mariadb
+
 ```
 Then you can create the database and the user that is used by the website, by opening up the mysql client and running the SQL as given:
 ```
