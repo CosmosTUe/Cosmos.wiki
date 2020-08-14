@@ -2,6 +2,7 @@
 
 ### 1.1 Installing MariaDB
 The website uses MariaDB as the database server. To install run the following commands, depending on your distro:
+#### For Linux:
 ```
 # Arch Linux
 $ yay -S mariadb mariadb-libs
@@ -10,11 +11,18 @@ $ sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
 # OpenSUSE
 $ sudo zypper install libmariadb-devel
 
+
 # All
 $ sudo mysql_secure_installation
 $ sudo systemctl start mariadb
 
+
 ```
+#### For Windows:
+
+Download and  Install ```mariadb-10.5.5-winx64.msi``` from the MariaDB website: https://downloads.mariadb.org/mariadb/10.5.5/ (this also installs the HeidiSQL interface)
+
+
 Then you can create the database and the user that is used by the website, by opening up the mysql client and running the SQL as given:
 ```
 sudo mysql -u root -p
@@ -32,7 +40,7 @@ $ git clone https://github.com/bcvandendool/Cosmos.git
 ```
 
 ### 1.3 Setting up python
-To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create a python virtual environment, run the following command:
+To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create a python virtual environment, run the following command (on Windows, we recommend setting up the virtual environment in the same folder as your code:
 ```
 $ python3 -m venv .venv
 ```
@@ -81,7 +89,7 @@ In order to check the code for errors, we use flake8 as linter. To add additiona
 ```
 $ pip install flake8 flake8-django pep8-naming flake8-isort
 ```
-To integrate Flake8 into vscode select the linter by pressing `Ctrl + Shift + P` and enter 'Python: Select Linter' and select flake8, or set the following options in the `.vscode/settings.json` config file:
+To integrate Flake8 into vscode select the linter by pressing `Ctrl + Shift + P` and enter 'Python: Select Linter' and select flake8, or set the following options in the `.vscode/settings.json` config file (on Windows, this file can be accessed via the VSCode settings):
 ```
 "python.linting.pylintEnabled": false,
 "python.linting.flake8Enabled": true,
@@ -93,7 +101,7 @@ For formatting we use black, which strictly enforces a pep8-compliant code style
 ```
 $ pip install black
 ```
-To integrate black into vscode set the following option in the `.vscode/settings.json` config file:
+To integrate black into vscode set the following option in the `.vscode/settings.json` config file (on Windows, this file can be accessed via the VSCode settings):
 ```
 "python.formatting.provider": "black"
 ```
