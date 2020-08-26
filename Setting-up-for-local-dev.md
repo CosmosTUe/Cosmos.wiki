@@ -33,6 +33,17 @@ FLUSH PRIVILEGES;
 exit
 ```
 
+### 1.1A Using PostgreSQL
+
+We recently switched. This is the rough guide on how to set it up from scratch. NOTE: not migrate.
+
+1. Install pgAdmin4
+2. Create users with few things in mind:
+    - Name: self explanatory
+    - Password: self explanatory
+    - Privileges > Can login?: Yes (this took my sanity for 5 minutes)
+3. Migrate
+
 ### 1.2 Downloading the project
 The project is stored in this git repository. To download either use a GUI application for git, which is highly recommended in general as git is difficult to use from the command line, or run the following command:
 ```
