@@ -151,3 +151,7 @@ To then run the server, run the following command:
 python manage.py runserver
 ```
 If everything went right, the website should be running now at `localhost:8000`.
+
+# TODO fix up
+- install rabbitmq, and start it
+- run `celery -A cosmos worker`
