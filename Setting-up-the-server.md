@@ -63,7 +63,7 @@ python manage.py runserver 0.0.0.0:8000
 ### 4. Copy all the server specific files to their respective directories
 Copy the systemd service and socket and reload the services
 ```
-sudo cp server/cosmos-website.* /etc/systemd/system/
+sudo cp server/gunicorn.* /etc/systemd/system/
 sudo systemctl daemon-reload
 ```
 Copy sudoers file to give the automatic deployment user permission to run the service
