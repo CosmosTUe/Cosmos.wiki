@@ -12,7 +12,14 @@ Before proceeding, please install according to your respective operating system 
 
 ### Set up databases
 
-Enter the `postgresql` shell and enter the following commands:
+Firstly, enter the `postgresql` shell. The example shown below is for Unix users.
+
+```bash
+user@host      $ sudo -ui postgres
+postgres@host  $ psql
+```
+
+Afterwards, enter the following commands into the `postgresql` shell:
 
 ```pgsql
 CREATE ROLE cosmos_website_tester WITH
@@ -70,7 +77,7 @@ pip install -r requirements.txt
 
 ## 1.4 Setting up npm-packages
 
-Inside of the terminal, run 
+Be sure to have `npm` package installed. Afterwards, run inside of the terminal the following:
 ```bash
 npm install
 ```
