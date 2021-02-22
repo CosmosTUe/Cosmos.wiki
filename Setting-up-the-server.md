@@ -2,20 +2,29 @@
 
 ### 1. Please refer to section 1 of the [local-dev wiki](https://github.com/CosmosTUe/Cosmos/wiki/Setting-up-for-local-dev)
 
-### 2. Clone the repository and setup website
+### 2. Install and enable server-specific apps
 ```
-git clone https://github.com/bcvandendool/Cosmos.git
-cd Cosmos
+sudo apt-get install rabbitmq-server
+sudo systemctl enable --now rabbitmq-server.service 
 ```
-Create and activate the virtual environment
+Create a new user for celery with
 ```
-python3 -m venv .venv
-source .venv/bin/activate
+sudo useradd celery
 ```
-Update pip and install the python requirements
+TODO:Verify if this is necessary
+
+Make sure the celery user is able to access the directories it needs
 ```
-pip install --upgrade pip
-pip install -r requirements.txt
+sudo mkdir /var/run/celery
+sudo mkdir /var/log/celery
+sudo chown celery:celery /var/run/celery
+sudo chown celery:celery /var/log/celery
+```
+then copy the systemd file from the server repo and enable the service
+```
+cp celery.service /etc/systemd/system/celery.service
+cp celeryd /etc/conf.d/celery
+sudo systemctl enable --now celery.service
 ```
 
 ### 3. Finalize website
@@ -61,7 +70,7 @@ Copy the shell script that is used for automated git deployment
 cp server/update.sh ..
 ```
 
-Finally enable and start the server 
+Finally, enable and start the server 
 ```
-sudo systemctl --now enable cosmos-website.socket
+sudo systemctl --now enable gunicorn.socket
 ```
