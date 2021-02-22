@@ -1,31 +1,6 @@
 ## Instructions to prepare website
 
-
-### 1. Setup MariaDB database
-Install the necessary packages, and then setup and start the database server.
-```
-# Ubuntu
-sudo apt-get install mariadb-server libmariadbclient-dev python-dev
-sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
-
-# OpenSUSE
-sudo zypper install libmariadb-devel
-
-# All
-
-sudo mysql_secure_installation
-sudo systemctl enable mariadb
-```
-
-Create database and user, and make sure to change name/username/password for production.
-```
-sudo mysql -u root -p
-CREATE DATABASE cosmos_website_test CHARACTER SET UTF8;
-CREATE USER cosmos_website_tester@localhost IDENTIFIED BY '2020123';
-GRANT ALL PRIVILEGES ON cosmos_website_test.* TO cosmos_website_tester@localhost;
-FLUSH PRIVILEGES;
-exit
-```
+### 1. Please refer to section 1 of the [local-dev wiki](https://github.com/CosmosTUe/Cosmos/wiki/Setting-up-for-local-dev)
 
 ### 2. Clone the repository and setup website
 ```
@@ -53,6 +28,10 @@ python manage.py migrate
 Create an admin user
 ```
 python manage.py createsuperuser
+```
+Collect all the static files for nginx
+```
+python manage.py migrate
 ```
 Check if setting up the database worked
 ```
