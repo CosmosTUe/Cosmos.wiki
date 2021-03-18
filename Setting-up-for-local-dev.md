@@ -15,7 +15,7 @@ Before proceeding, please install according to your respective operating system 
 Firstly, enter the `postgresql` shell. The example shown below is for Unix users.
 
 ```bash
-user@host      $ sudo -ui postgres
+user@host      $ sudo -iu postgres
 postgres@host  $ psql
 ```
 
