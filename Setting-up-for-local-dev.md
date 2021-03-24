@@ -117,6 +117,30 @@ To integrate Flake8 into vscode select the linter by pressing `Ctrl + Shift + P`
 "python.linting.enabled": true
 ```
 
+To integrate `flake8` into `PyCharm`, go to `File -> Settings -> Tools -> External Tools -> Add (the + icon)` and enter the following values on the respective fields:
+```
+    Name: Flake8
+    Program: $PyInterpreterDirectory$/python
+    Arguments: -m flake8 --max-complexity 10 --ignore E501 $FilePath$
+    Output Filters: $FILE_PATH$\:$LINE$\:$COLUMN$\:.*
+```
+From here, linting an opened file in the editor window is done by selecting `Tools -> External Tools -> Flake8.` Additionally, it is also possible to set a shortcut for running the linter at `Settings -> Keymap -> External Tools -> External Tools - Flake8.`
+
+For more accessibility, the linter can be made to run automatically after a file is modified in the IDE. For this, install [JetBrain's File Watcher plugin](https://plugins.jetbrains.com/plugin/7177-file-watchers) first. Then go to `Settings -> Tools -> File Watchers -> Add (+)` and enter the following parameters: 
+```
+Name: Flake8-watcher
+
+Program: $PyInterpreterDirectory$/flake8
+Arguments: $FileDir$/$FileName$
+...
+[x] Auto-save edited files to trigger the watcher
+[x] trigger the watcher on external changes
+...
+Show console: Never
+Output filters: $FILE_PATH$:$LINE$:$COLUMN$: $MESSAGE$
+```
+The next step is to get PyCharm to highlight the issues detected from `flake8`. Go to `Editor - Inspections - File Watchers - File Watcher Problem` and change the `Severity` value from `Warning` (Yellow Icon) to `Error` (Red Icon)
+
 ## 2.3 Formatting
 For formatting we use `black`, which strictly enforces a `pep8-compliant` code style. The configuration for `black` can be found in the `pyproject.toml` config file. To install `black` run:
 ```
@@ -129,6 +153,8 @@ To integrate `black` into `vscode` set the following option in the `.vscode/sett
 
 To format `python` files, open them, and then press `Ctrl + Shift + I` to automatically format them.
 To sort the import statement using `isort` press `Ctrl + Shift + P` and enter 'Python Refactor: Sort Imports'
+
+To integrating `black` into `PyCharm`,  follow the [official guide](https://black.readthedocs.io/en/stable/editor_integration.html) by `black`.
 
 ## 2.4 Testing
 For testing we use tox, which manages all the testing environments and runs all the tests. The configuration for tox can be found in the tox.ini config file. To install tox, run the following command:
