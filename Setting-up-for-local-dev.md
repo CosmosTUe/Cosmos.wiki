@@ -48,6 +48,8 @@ The project is stored in this git repository. To download either use a GUI appli
 git clone https://github.com/bcvandendool/Cosmos.git
 ```
 
+Afterwards, copy `tests/secrets.json.template` into `/etc/secrets.json`. Ensure that the database credentials are as configured in step 1.1.
+
 ## 1.3 Setting up python
 To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create a python virtual environment, run the following command (on Windows, we recommend setting up the virtual environment in the same folder as your code:
 ```bash
