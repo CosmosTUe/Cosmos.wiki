@@ -108,23 +108,31 @@ First make sure that the python plugin for vscode is installed. Then open the pl
 If you decide to work on PyCharm, be sure to exclude the folder `.venv` by right-clicking on it and selecting `Mark Directory as -> Excluded`. This will ensure the folder is excluded in project-wide searches and modifications.
 
 ## 2.2 Linting
-In order to check the code for errors, we use flake8 as linter. To add additional capabilities to flake8, we install several plugins. Flake8-django gives django specific linting, pep8-naming gives warnings on non pep8 compliant function and variable names, and isort with flake8-isort makes sure that import statements are sorted in a consistent way. The configuration for flake8 and isort can be found in the tox.ini config file. To install flake8, isort and all plugins, run the following command:
+In order to check the code for errors, we use `flake8` as linter. To add additional capabilities to `flake8`, we install several plugins:
+- `flake8-django` gives django specific linting,
+- `pep8-naming` gives warnings on non pep8 compliant function and variable names, and
+- `isort` with `flake8-isort` makes sure that import statements are sorted in a consistent way.
+
+The configuration for `flake8` and `isort` can be found in the `tox.ini` config file. To install `flake8`, `isort` and all plugins, run the following command:
 ```bash
 pip install flake8 flake8-django pep8-naming flake8-isort
 ```
-To integrate Flake8 into vscode select the linter by pressing `Ctrl + Shift + P` and enter 'Python: Select Linter' and select flake8, or set the following options in the `.vscode/settings.json` config file (on Windows, this file can be accessed via the VSCode settings):
+
+### vscode
+To integrate `flake8` into vscode select the linter by pressing `Ctrl + Shift + P` and enter 'Python: Select Linter' and select `flake8`, or set the following options in the `.vscode/settings.json` config file (on Windows, this file can be accessed via the VSCode settings):
 ```json
 "python.linting.pylintEnabled": false,
 "python.linting.flake8Enabled": true,
 "python.linting.enabled": true
 ```
 
+### PyCharm
 To integrate `flake8` into `PyCharm`, go to `File -> Settings -> Tools -> External Tools -> Add (the + icon)` and enter the following values on the respective fields:
 ```
-    Name: Flake8
-    Program: $PyInterpreterDirectory$/python
-    Arguments: -m flake8 --max-complexity 10 --ignore E501 $FilePath$
-    Output Filters: $FILE_PATH$\:$LINE$\:$COLUMN$\:.*
+Name: Flake8
+Program: $PyInterpreterDirectory$/python
+Arguments: -m flake8 --max-complexity 10 --ignore E501 $FilePath$
+Output Filters: $FILE_PATH$\:$LINE$\:$COLUMN$\:.*
 ```
 From here, linting an opened file in the editor window is done by selecting `Tools -> External Tools -> Flake8.` Additionally, it is also possible to set a shortcut for running the linter at `Settings -> Keymap -> External Tools -> External Tools - Flake8.`
 
