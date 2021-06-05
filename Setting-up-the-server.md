@@ -74,3 +74,7 @@ Finally, enable and start the server
 ```
 sudo systemctl --now enable gunicorn.socket
 ```
+
+
+# Tips for Max
+don't forget to reload nginx **_AND_** gunicorn
