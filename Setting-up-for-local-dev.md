@@ -39,6 +39,8 @@ CREATE DATABASE cosmos_website_test WITH
 
 GRANT ALL PRIVILEGES ON DATABASE cosmos_website_test TO cosmos_website_tester;
 
+ALTER USER cosmos_website_tester CREATEDB;
+
 \q
 ```
 
