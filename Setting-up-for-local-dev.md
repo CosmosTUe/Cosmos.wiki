@@ -197,6 +197,34 @@ python manage.py runserver
 ```
 If everything went right, the website should be running now at `localhost:8000`.
 
+### PyCharm
+
+If you would like to take advantage of PyCharm's debugger, you need to run the server within the PyCharm environment.
+
+#### Debugging the server
+
+- Open `Run > Edit Configurations...`
+- Click `+ > Django Server`
+- Fill in as follows:
+
+```
+Name: server (simply a label, call it as you want)
+Host: 127.0.0.1
+Port: 8000
+Environment variables: PYTHONUNBUFFERED=1;DJANGO_SETTINGS_MODULE=cosmos.settings
+Python interpreter: Project Default
+```
+
+#### Debugging the tests
+
+- Open `Run > Edit Configurations...`
+- Click `+ > Django tests`
+- Fill in as follows:
+
+```
+Target: <class notation eg. tests.user.forms.registration.RegisterUserFormTest>
+```
+
 # TODO fix up
 - install rabbitmq, and start it
 - run `celery -A cosmos worker`
