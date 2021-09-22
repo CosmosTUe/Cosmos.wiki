@@ -225,6 +225,14 @@ Python interpreter: Project Default
 Target: <class notation eg. tests.user.forms.registration.RegisterUserFormTest>
 ```
 
-# TODO fix up
-- install rabbitmq, and start it
-- run `celery -A cosmos worker`
+## Testing Celery
+
+- Install `celery` and `rabbitmq`
+  - Arch Linux: `sudo pacman -S python-celery rabbitmq`
+
+- Run `celery and `rabbitmq`
+
+```bash
+sudo systemctl start rabbitmq
+celery -A cosmos worker -B -l INFO
+```
