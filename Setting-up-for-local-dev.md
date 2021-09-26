@@ -50,7 +50,7 @@ The project is stored in this git repository. To download either use a GUI appli
 git clone https://github.com/bcvandendool/Cosmos.git
 ```
 
-Afterwards, copy `tests/secrets.json.template` into the following folder (depending on the platform):
+Afterwards, copy `secrets.json.template` into the following folder (depending on the platform):
 - Linux: `/etc/secrets.json`
 - Windows: `C:\Users\{Account folder}\secrets.json`
 
