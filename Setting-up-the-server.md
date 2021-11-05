@@ -40,7 +40,7 @@ python manage.py createsuperuser
 ```
 Collect all the static files for nginx
 ```
-python manage.py migrate
+python manage.py collectstatic
 ```
 Check if setting up the database worked
 ```
