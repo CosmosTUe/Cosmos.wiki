@@ -44,7 +44,18 @@ ALTER USER cosmos_website_tester CREATEDB;
 \q
 ```
 
-## 1.2 Downloading the project
+## 1.2 Install Redis
+The website uses Redis as a cache, and for celery.
+
+### Installing Redis
+Before proceeding, please install according to your respective operating system and distro.
+
+- [Arch Linux](https://wiki.archlinux.org/title/redis#Installation)
+- [Other Distros](https://redis.io/download)
+
+No additional configuration is required.
+
+## 1.3 Downloading the project
 The project is stored in this git repository. To download either use a GUI application for git, which is highly recommended in general as git is difficult to use from the command line, or run the following command:
 ```bash
 git clone https://github.com/bcvandendool/Cosmos.git
@@ -56,7 +67,7 @@ Afterwards, copy `secrets.json.template` into the following folder (depending on
 
 Ensure that the database credentials are as configured in step 1.1 by ensuring `DATABASES.DEFAULT.USER` has the value `cosmos_website_tester`.
 
-## 1.3 Setting up python
+## 1.4 Setting up python
 To handle all dependencies we use pipenv, so make sure to install it on top of python. Either use your package manager to install it if you are using linux or run the following command to try to install the package globally:
 ```bash
 pip install pipenv
@@ -74,14 +85,14 @@ If you want to deactivate the virtual environment for whatever reason, simply cl
 exit
 ```
 
-## 1.4 Setting up npm-packages
+## 1.5 Setting up npm-packages
 
 Be sure to have `npm` package installed. Afterwards, run inside of the terminal the following:
 ```bash
 npm install
 ```
 
-## 1.5 Installing the project
+## 1.6 Installing the project
 To populate the database with the correct structure, django uses migrations, to apply these migrations, run:
 ```bash
 python manage.py migrate
