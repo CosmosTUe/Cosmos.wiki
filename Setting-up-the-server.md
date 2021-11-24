@@ -4,8 +4,11 @@
 
 ### 2. Install and enable server-specific apps
 ```
-sudo apt-get install rabbitmq-server
-sudo systemctl enable --now rabbitmq-server.service 
+sudo apt-get install redis-server
+```
+Change 'supervised no' to 'supervised systemd' in `/etc/redis/redis.conf`.
+```
+sudo systemctl enable --now redis.service 
 ```
 Create a new user for celery with
 ```
