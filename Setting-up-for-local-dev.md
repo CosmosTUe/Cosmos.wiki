@@ -57,30 +57,21 @@ Afterwards, copy `secrets.json.template` into the following folder (depending on
 Ensure that the database credentials are as configured in step 1.1 by ensuring `DATABASES.DEFAULT.USER` has the value `cosmos_website_tester`.
 
 ## 1.3 Setting up python
-To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create a python virtual environment, run the following command (on Windows, we recommend setting up the virtual environment in the same folder as your code:
+To handle all dependencies we use pipenv, so make sure to install it on top of python. Either use your package manager to install it if you are using linux or run the following command to try to install the package globally:
 ```bash
-python3 -m venv .venv
+pip install pipenv
 ```
-To activate the virtual environment run the following command, depending on you OS:
-
-- Unix/MacOS
+To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create the python virtual environment and install, run the following command (on Windows, we recommend setting up the virtual environment in the same folder as your code:
 ```bash
-source .venv/bin/activate
+pipenv install
 ```
-
-- Windows
-```bat
-.venv\Scripts\activate.bat
-```
-If you want to deactivate the virtual environment for whatever reason, simply close the shell or run the follwing command:
+To activate the virtual environment run the following command:
 ```bash
-deactivate
+pipenv shell
 ```
-
-To install the required packages, make sure that the virtual environment is activated, and then first upgrade pip to the newest version, and then install all the required packages by running the following commands:
+If you want to deactivate the virtual environment for whatever reason, simply close the shell or run the following command:
 ```bash
-pip install --upgrade pip
-pip install -r requirements.txt
+exit
 ```
 
 ## 1.4 Setting up npm-packages
@@ -119,9 +110,9 @@ In order to check the code for errors, we use `flake8` as linter. To add additio
 - `pep8-naming` gives warnings on non pep8 compliant function and variable names, and
 - `isort` with `flake8-isort` makes sure that import statements are sorted in a consistent way.
 
-The configuration for `flake8` and `isort` can be found in the `tox.ini` config file. To install `flake8`, `isort` and all plugins, run the following command:
+The configuration for `flake8` and `isort` can be found in the `tox.ini` config file. To install `flake8`, `isort` and all plugins, and all other development requirements, run the following command:
 ```bash
-pip install flake8 flake8-django pep8-naming flake8-isort
+pipenv install --dev
 ```
 
 ### vscode
@@ -158,9 +149,9 @@ Output filters: $FILE_PATH$:$LINE$:$COLUMN$: $MESSAGE$
 The next step is to get PyCharm to highlight the issues detected from `flake8`. Go to `Editor - Inspections - File Watchers - File Watcher Problem` and change the `Severity` value from `Warning` (Yellow Icon) to `Error` (Red Icon)
 
 ## 2.3 Formatting
-For formatting we use `black`, which strictly enforces a `pep8-compliant` code style. The configuration for `black` can be found in the `pyproject.toml` config file. To install `black` run:
+For formatting we use `black`, which strictly enforces a `pep8-compliant` code style. The configuration for `black` can be found in the `pyproject.toml` config file. To install `black` and all other development requirements run:
 ```
-pip install black
+pipenv install --dev
 ```
 To integrate `black` into `vscode` set the following option in the `.vscode/settings.json` config file (on Windows, this file can be accessed via the VSCode settings):
 ```json
@@ -173,9 +164,9 @@ To sort the import statement using `isort` press `Ctrl + Shift + P` and enter 'P
 To integrating `black` into `PyCharm`,  follow the [official guide](https://black.readthedocs.io/en/stable/editor_integration.html) by `black`.
 
 ## 2.4 Testing
-For testing we use tox, which manages all the testing environments and runs all the tests. The configuration for tox can be found in the tox.ini config file. To install tox, run the following command:
+For testing we use tox, which manages all the testing environments and runs all the tests. The configuration for tox can be found in the tox.ini config file. To install tox, and all other development requirements, run the following command:
 ```
-pip install tox
+pipenv install --dev
 ```
 To run all tests via tox simply run: 
 ```bash
