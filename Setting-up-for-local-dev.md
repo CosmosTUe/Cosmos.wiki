@@ -222,12 +222,12 @@ Target: <class notation eg. tests.user.forms.registration.RegisterUserFormTest>
 
 ## Testing Celery
 
-- Install `celery` and `rabbitmq`
-  - Arch Linux: `sudo pacman -S python-celery rabbitmq`
+- Install `celery` and `redis`
+  - Arch Linux: `sudo pacman -S python-celery redis`
 
 - Run `celery and `rabbitmq`
 
 ```bash
-sudo systemctl start rabbitmq
+sudo systemctl start redis
 celery -A cosmos worker -B -l INFO
 ```
