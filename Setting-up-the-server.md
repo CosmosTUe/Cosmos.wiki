@@ -12,7 +12,7 @@ sudo systemctl enable --now redis.service
 ```
 
 
-Make sure the celery user is able to access the directories it needs
+Make sure the cosmos user is able to access the directories it needs
 ```
 sudo mkdir /var/run/celery
 sudo mkdir /var/log/celery
