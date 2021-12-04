@@ -10,18 +10,14 @@ Change 'supervised no' to 'supervised systemd' in `/etc/redis/redis.conf`.
 ```
 sudo systemctl enable --now redis.service 
 ```
-Create a new user for celery with
-```
-sudo useradd celery
-```
-TODO:Verify if this is necessary
+
 
 Make sure the celery user is able to access the directories it needs
 ```
 sudo mkdir /var/run/celery
 sudo mkdir /var/log/celery
-sudo chown celery:celery /var/run/celery
-sudo chown celery:celery /var/log/celery
+sudo chown cosmos:cosmos /var/run/celery
+sudo chown cosmos:cosmos /var/log/celery
 ```
 then copy the systemd file from the server repo and enable the service
 ```
