@@ -1,7 +1,5 @@
-# djangocms plugins
+# Resolve pipenv merge conflicts
 
-"Uninstall" djangocms plugins before running the server in a different git branch.
-
-```python
-python manage.py cms uninstall plugins <name_of_class>
-```
+1. Resolve conflicts in Pipfile if any
+2. Run `pipenv lock' to generate new lockfile
+3. Mark pipfile.lock as resolved
