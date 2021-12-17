@@ -74,6 +74,7 @@ pip install pipenv
 ```
 To install the python packages required for this project, without interfering with other projects packages, we use a python virtual environment. To create the python virtual environment and install, run the following command (on Windows, we recommend setting up the virtual environment in the same folder as your code:
 ```bash
+mkdir .venv
 pipenv install
 ```
 To activate the virtual environment run the following command:
