@@ -8,7 +8,7 @@ sudo apt-get install redis-server
 ```
 Change 'supervised no' to 'supervised systemd' in `/etc/redis/redis.conf`.
 ```
-sudo systemctl enable --now redis.service 
+sudo systemctl enable --now redis-server.service 
 ```
 
 
