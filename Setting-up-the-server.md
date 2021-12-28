@@ -1,11 +1,17 @@
 ## Instructions to prepare website
 
-### 1. Please refer to section 1 of the [local-dev wiki](https://github.com/CosmosTUe/Cosmos/wiki/Setting-up-for-local-dev)
+### 1. Create new user to run the website as
+```
+sudo adduser cosmos --disabled-password --home /opt/cosmos
+```
 
-### 2. Install and enable server-specific apps
+### 1. Please refer to section 1 of the [local-dev wiki](https://github.com/CosmosTUe/Cosmos/wiki/Setting-up-for-local-dev)
+#### Run steps 1.3 - 1.6 as the `cosmos` user
 ```
-sudo apt-get install redis-server
+sudo -iu cosmos
 ```
+
+### 2. Enable server-specific apps
 Change 'supervised no' to 'supervised systemd' in `/etc/redis/redis.conf`.
 ```
 sudo systemctl enable --now redis-server.service 
@@ -53,20 +59,11 @@ Copy the systemd service and socket and reload the services
 sudo cp server/gunicorn.* /etc/systemd/system/
 sudo systemctl daemon-reload
 ```
-Copy sudoers file to give the automatic deployment user permission to run the service
-```
-sudo cp server/deployerperm /etc/sudoers.d/
-```
 Copy and symlink the Nginx config file and then enable and start it
 ```
 sudo cp server/nginx-cosmosweb /etc/nginx/sites-available/
 sudo ln -s /etc/nginx/sites-available/nginx-cosmosweb /etc/nginx/sites-enabled
 sudo systemctl --now enable nginx
-```
-
-Copy the shell script that is used for automated git deployment
-```
-cp server/update.sh ..
 ```
 
 Finally, enable and start the server 
