@@ -10,6 +10,11 @@ sudo adduser cosmos --disabled-password --home /opt/cosmos
 ```
 sudo -iu cosmos
 ```
+When using pipenv to install the dependencies use
+```
+pipenv install --deploy
+```
+this will ensure that dependencies from the lock file are used
 
 ### 2. Enable server-specific apps
 Change 'supervised no' to 'supervised systemd' in `/etc/redis/redis.conf`.
