@@ -58,7 +58,7 @@ No additional configuration is required.
 ## 1.3 Downloading the project
 The project is stored in this git repository. To download either use a GUI application for git, which is highly recommended in general as git is difficult to use from the command line, or run the following command:
 ```bash
-git clone https://github.com/bcvandendool/Cosmos.git
+git clone https://github.com/CosmosTUe/Cosmos.git
 ```
 
 Afterwards, copy `secrets.json.template` into the following folder (depending on the platform):
