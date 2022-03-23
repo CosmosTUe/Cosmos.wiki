@@ -1,4 +1,4 @@
-# Updating the wiki
+# Updating the wiki  (Run Bi-Yearly)
 Backup the database first in case anything goes wrong
 ```
 sudo -iu postgres
