@@ -24,7 +24,7 @@ Afterwards, enter the following commands into the `postgresql` shell:
 ```pgsql
 CREATE ROLE cosmos_website_tester WITH
 	LOGIN
-	NOSUPERUSER
+	SUPERUSER
 	NOCREATEDB
 	NOCREATEROLE
 	INHERIT
