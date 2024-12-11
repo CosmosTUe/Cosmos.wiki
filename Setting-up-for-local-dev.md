@@ -76,7 +76,7 @@ To install the python packages required for this project, without interfering wi
 ```bash
 cd Cosmos
 mkdir .venv
-pipenv install --python 3.8
+pipenv install --python 3.8.1
 ```
 To activate the virtual environment run the following command:
 ```bash
@@ -125,7 +125,7 @@ In order to check the code for errors, we use `flake8` as linter. To add additio
 
 The configuration for `flake8` and `isort` can be found in the `tox.ini` config file. To install `flake8`, `isort` and all plugins, and all other development requirements, run the following command:
 ```bash
-pipenv install --python 3.8 --dev
+pipenv install --python 3.8.1 --dev
 ```
 
 ### vscode
