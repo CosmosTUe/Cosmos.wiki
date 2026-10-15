@@ -4,7 +4,9 @@ This project uses **Docker** and **VS Code Dev Containers** to standardize the d
 
 Ensure you have the following installed and configured:
 
-1.  **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** must be installed and _**running**_ before you begin
+1.  **Docker**, installed and _**running**_ before you begin:
+    *   [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS, Linux), or
+    *   on macOS without Docker Desktop: `brew install colima docker docker-compose` and then `colima start --cpu 4 --memory 6`
 2.  **[Visual Studio Code](https://code.visualstudio.com/)**
 3.  **[Dev Containers Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)** extension installed in VS Code
 
@@ -39,11 +41,13 @@ This process will set up an isolated, high-performance environment automatically
 
 The first container build takes several minutes. A setup script runs automatically and handles:
 *   Copying `dev.secrets.json` to `/etc/secrets.json`
-*   Installing Python (Pipenv) and Node.js dependencies
+*   Installing the exact Python (Pipenv) and Node.js dependency versions from the lock files
 *   Running database migrations
 *   Creating a default superuser
 
 Wait for the terminal to display: **`SETUP FINISHED!`**
+
+Next to the website, the container starts PostgreSQL 17 and Redis 7 (the versions production uses) and Mailpit.
 
 ---
 
@@ -57,3 +61,30 @@ You can access the Django admin interface to manage the database, create users, 
 *   **URL:** `http://localhost:8000/admin/`
 *   **Username:** `admin`
 *   **Password:** `admin`
+
+### Emails
+The site never sends real email in development. Everything it sends (registration, password reset, ...) is caught by **Mailpit** at **`http://localhost:8025`**.
+
+---
+
+## 5. Before you open a pull request
+
+GitHub checks every pull request with black, isort, flake8 and the test suite. Run the same checks in the container's terminal:
+
+```bash
+pipenv run black .
+pipenv run isort .
+pipenv run flake8 .
+pipenv run python manage.py test
+```
+
+To have black, isort and flake8 run automatically on every commit, install the hooks once with `pipenv run pre-commit install`.
+
+Pull requests go to the `staging` branch. After merging they are live on the staging site; see [STAGING.md](https://github.com/CosmosTUe/Cosmos/blob/staging/STAGING.md).
+
+---
+
+## Troubleshooting
+
+*   **Starting over**: `F1` -> `Dev Containers: Rebuild Container`. The database lives in a Docker volume and survives a rebuild. To wipe it too, remove the `cosmos_devcontainer_postgres_data` volume (`docker volume rm cosmos_devcontainer_postgres_data`) and rebuild.
+*   **Port 8000 or 8025 already in use**: something on your computer already uses that port (for example a local PostgreSQL). Stop it, or change the port on the left side in `.devcontainer/docker-compose.yml`.
