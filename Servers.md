@@ -17,9 +17,9 @@ DNS for cosmostue.nl and commonroom.nl is in Cloudflare (DNS only, no proxy).
 
 | Service | How it runs |
 |---|---|
-| Website (this repo) | Django on Python 3.12, gunicorn (`gunicorn.service`) behind nginx. Code in `/opt/cosmos/Cosmos`, owned by the `cosmos` user. Settings from `/etc/secrets.json` (see `secrets.json.template`). Newsletter sending: `submit_newsletter.timer`. |
-| Common Room ([CosmosTUe/Commonroom](https://github.com/CosmosTUe/Commonroom)) | Django on Python 3.12, `cr-website.service` behind nginx. |
-| pretix | pretix 2024.10 on its own Python 3.10 (pretix 2024.10 doesn't support 3.12), in `/var/pretix/venv`. `pretix-web.service` and `pretix-worker.service`, plus a `runperiodic` cron job for the `pretix` user. Payments through Mollie. See [Pretix](https://github.com/CosmosTUe/Cosmos/wiki/Pretix). |
+| Website (this repo) | Django 5.2 on Python 3.12, gunicorn (`gunicorn.service`) behind nginx. Code in `/opt/cosmos/Cosmos`, owned by the `cosmos` user. Settings from `/etc/secrets.json` (see `secrets.json.template`). Newsletter sending: `submit_newsletter.timer`. |
+| Common Room ([CosmosTUe/Commonroom](https://github.com/CosmosTUe/Commonroom)) | Django 5.2 on Python 3.12, `cr-website.service` behind nginx. |
+| pretix | pretix 2026.8 on Python 3.12, in its own virtual environment `/var/pretix/venv-2026`. `pretix-web.service` and `pretix-worker.service`, plus a `runperiodic` cron job for the `pretix` user. Payments through Mollie. See [Pretix](https://github.com/CosmosTUe/Cosmos/wiki/Pretix). |
 | Wikis | MediaWiki 1.43 (LTS) on PHP 8.3-FPM, in `/var/www/mediawiki-general` and `/var/www/mediawiki-board`. The board wiki requires a login for everything. |
 | Vaultwarden | Docker Compose in `/opt/vaultwarden`. |
 | Database | PostgreSQL 17, one database per service. |

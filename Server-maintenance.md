@@ -11,18 +11,19 @@ Recurring work on the production server. See [Servers](https://github.com/Cosmos
 ## Website and Common Room
 
 - Python packages are updated through pull requests (`Pipfile.lock`). We never update directly on the server, since we can't run version control on our dependencies.
-- **Django 4.2 has been out of support since April 2026**; the next step is Django 5.2 LTS.
+- Both sites run **Django 5.2 LTS**, supported until April 2028. The next step is Django 6.2 LTS (expected April 2027), once the website's packages support it.
 
 ## pretix
 
-pretix runs on its own Python because pretix 2024.10 doesn't support Python 3.12. To upgrade:
+pretix runs in its own virtual environment, `/var/pretix/venv-2026`. To upgrade:
 
-1. Read the [pretix release notes](https://docs.pretix.eu/en/latest/development/changelog.html) for every version in between.
+1. Read the [pretix release notes](https://pretix.eu/about/en/blog/) and the [update notes](https://docs.pretix.eu/self-hosting/updates/) for every version in between.
 2. Take a dump of the pretix database and a copy of `/var/pretix/data`.
-3. Install the new version into the pretix virtualenv, then run `python -m pretix migrate` and `python -m pretix rebuild` as the `pretix` user.
-4. Restart `pretix-web` and `pretix-worker`, and check the shop and a test order.
+3. Build a new virtual environment next to the current one and install the new pretix and its plugins (Mollie, passbook) into it.
+4. Stop `pretix-web`, `pretix-worker` and the `runperiodic` cron job. As the `pretix` user, run `python -m pretix migrate` and `python -m pretix rebuild` with the new environment.
+5. Point `pretix-web`, `pretix-worker`, the cron job and nginx's `/static/` alias at the new environment, then start everything and check the shop and a test order.
 
-Newer pretix versions support Python 3.12, so an upgrade can also move pretix onto the server's own Python.
+Keep the old environment and the backups for a while, so you can go back.
 
 ## MediaWiki
 
